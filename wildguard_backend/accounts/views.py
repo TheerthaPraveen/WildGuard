@@ -18,8 +18,19 @@ from detection.models import User
 
 # Direct MongoDB connection for auth (avoids mongoengine threading issues)
 def get_db():
-    client = MongoClient(settings.MONGO_HOST, tlsCAFile=certifi.where())
-    return client[settings.MONGO_DB]
+    try:
+        # Fail fast if MongoDB is not reachable (2s timeout).
+        # Only provide TLS CA file for SRV or explicit TLS URIs.
+        host = getattr(settings, 'MONGO_HOST', None)
+        if host and (host.startswith('mongodb+srv') or 'tls=true' in host or 'ssl=true' in host):
+            client = MongoClient(host, tlsCAFile=certifi.where(), serverSelectionTimeoutMS=2000)
+        else:
+            client = MongoClient(host, serverSelectionTimeoutMS=2000)
+        # Force a server selection to raise quickly on connection problems
+        client.admin.command('ping')
+        return client[settings.MONGO_DB]
+    except Exception as _e:
+        raise RuntimeError(f"Could not connect to MongoDB at {getattr(settings, 'MONGO_HOST', '<unset>')}: {_e}")
 
 @csrf_exempt
 @require_http_methods(["POST"])

@@ -5,7 +5,7 @@ import styled from 'styled-components';
  * Supports different variants: primary, secondary, success, danger, warning
  * Supports different sizes: small, medium, large
  */
-export const Button = styled.button`
+export const Button = styled.button.withConfig({ shouldForwardProp: (prop) => prop !== 'active' })`
   padding: ${props => {
     switch(props.size) {
       case 'small': return `${props.theme.spacing.sm} ${props.theme.spacing.md}`;

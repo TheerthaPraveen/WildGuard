@@ -876,3 +876,163 @@ Watching for file changes with StatReloader
 "GET /api/user/reports/?days=7&report_type=detections HTTP/1.1" 200 1001
 "GET /api/user/reports/?days=7&report_type=detections HTTP/1.1" 200 1001
 "POST /api/auth/logout/ HTTP/1.1" 200 55
+Watching for file changes with StatReloader
+Not Found: /
+"GET / HTTP/1.1" 404 5311
+Not Found: /apple-touch-icon-precomposed.png
+"GET /apple-touch-icon-precomposed.png HTTP/1.1" 404 5425
+Not Found: /favicon.ico
+Not Found: /apple-touch-icon.png
+"GET /favicon.ico HTTP/1.1" 404 5362
+Not Found: /favicon.ico
+"GET /apple-touch-icon.png HTTP/1.1" 404 5389
+"GET /favicon.ico HTTP/1.1" 404 5362
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+/Users/theertha/Desktop/Review2_W/WildGuard/wildguard_backend/config/settings.py changed, reloading.
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Not Found: /
+"GET / HTTP/1.1" 404 5311
+Not Found: /favicon.ico
+"GET /favicon.ico HTTP/1.1" 404 5362
+Not Found: /admin
+"GET /admin HTTP/1.1" 404 5344
+"OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+Internal Server Error: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 500 78
+/Users/theertha/Desktop/Review2_W/WildGuard/wildguard_backend/config/settings.py changed, reloading.
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Internal Server Error: /api/auth/login/
+- Broken pipe from ('127.0.0.1', 50991)
+Internal Server Error: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 500 432
+Watching for file changes with StatReloader
+/Users/theertha/Desktop/Review2_W/WildGuard/wildguard_backend/accounts/views.py changed, reloading.
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Not Found: /admin
+"GET /admin HTTP/1.1" 404 5344
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+Unauthorized: /api/auth/login/
+"POST /api/auth/login/ HTTP/1.1" 401 50
+"POST /api/auth/login/ HTTP/1.1" 200 591
+"POST /api/auth/login/ HTTP/1.1" 200 591
+"OPTIONS /api/admin/dashboard/ HTTP/1.1" 200 0
+"OPTIONS /api/admin/dashboard/ HTTP/1.1" 200 0
+Internal Server Error: /api/admin/dashboard/
+"GET /api/admin/dashboard/ HTTP/1.1" 500 2366
+"OPTIONS /api/admin/cameras/ HTTP/1.1" 200 0
+"OPTIONS /api/admin/cameras/ HTTP/1.1" 200 0
+Internal Server Error: /api/admin/dashboard/
+"GET /api/admin/dashboard/ HTTP/1.1" 500 2366
+"OPTIONS /api/detections/?limit=50 HTTP/1.1" 200 0
+"OPTIONS /api/detections/?limit=50 HTTP/1.1" 200 0
+"GET /api/detections/?limit=50 HTTP/1.1" 200 79
+"GET /api/detections/?limit=50 HTTP/1.1" 200 79
+Internal Server Error: /api/admin/dashboard/
+"GET /api/admin/dashboard/ HTTP/1.1" 500 2366
+"OPTIONS /api/admin/system-monitoring/ HTTP/1.1" 200 0
+"OPTIONS /api/admin/system-monitoring/ HTTP/1.1" 200 0
+Internal Server Error: /api/admin/cameras/
+"GET /api/admin/cameras/ HTTP/1.1" 500 432
+"OPTIONS /api/auth/logout/ HTTP/1.1" 200 0
+"POST /api/auth/logout/ HTTP/1.1" 200 55
+"POST /api/auth/login/ HTTP/1.1" 200 591
+Internal Server Error: /api/admin/system-monitoring/
+"GET /api/admin/system-monitoring/ HTTP/1.1" 500 432
+Internal Server Error: /api/admin/cameras/
+"GET /api/admin/cameras/ HTTP/1.1" 500 432
+Internal Server Error: /api/admin/dashboard/
+"GET /api/admin/dashboard/ HTTP/1.1" 500 2366
+Internal Server Error: /api/admin/system-monitoring/
+"GET /api/admin/system-monitoring/ HTTP/1.1" 500 432
+Internal Server Error: /api/admin/dashboard/
+"GET /api/admin/dashboard/ HTTP/1.1" 500 2366
+Internal Server Error: /api/admin/dashboard/
+"GET /api/admin/dashboard/ HTTP/1.1" 500 2366
+Internal Server Error: /api/admin/cameras/
+"GET /api/admin/cameras/ HTTP/1.1" 500 432
+Internal Server Error: /api/admin/dashboard/
+"GET /api/admin/dashboard/ HTTP/1.1" 500 2366
+Internal Server Error: /api/admin/cameras/
+"GET /api/admin/cameras/ HTTP/1.1" 500 432
+"GET /api/detections/?limit=50 HTTP/1.1" 200 79
+"GET /api/detections/?limit=50 HTTP/1.1" 200 79
+"GET /api/detections/?limit=50 HTTP/1.1" 200 79
+"GET /api/detections/?limit=50 HTTP/1.1" 200 79
+"GET /api/detections/?limit=50 HTTP/1.1" 200 79
+"GET /api/detections/?limit=50 HTTP/1.1" 200 79
+"GET /api/detections/?limit=50 HTTP/1.1" 200 79
+"GET /api/detections/?limit=50 HTTP/1.1" 200 79
+"POST /api/auth/logout/ HTTP/1.1" 200 55
+Watching for file changes with StatReloader
+"OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+"POST /api/auth/login/ HTTP/1.1" 200 591
+"OPTIONS /api/admin/dashboard/ HTTP/1.1" 200 0
+"OPTIONS /api/admin/dashboard/ HTTP/1.1" 200 0
+Internal Server Error: /api/admin/dashboard/
+"GET /api/admin/dashboard/ HTTP/1.1" 500 2366
+Internal Server Error: /api/admin/dashboard/
+"GET /api/admin/dashboard/ HTTP/1.1" 500 2366
+Internal Server Error: /api/admin/dashboard/
+"GET /api/admin/dashboard/ HTTP/1.1" 500 2366
+"OPTIONS /api/admin/cameras/ HTTP/1.1" 200 0
+"OPTIONS /api/admin/cameras/ HTTP/1.1" 200 0
+Internal Server Error: /api/admin/dashboard/
+"GET /api/admin/dashboard/ HTTP/1.1" 500 2366
+Internal Server Error: /api/admin/dashboard/
+"GET /api/admin/dashboard/ HTTP/1.1" 500 2366
+Internal Server Error: /api/admin/cameras/
+"GET /api/admin/cameras/ HTTP/1.1" 500 432
+Internal Server Error: /api/admin/cameras/
+"GET /api/admin/cameras/ HTTP/1.1" 500 432

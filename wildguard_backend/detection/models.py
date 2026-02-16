@@ -13,11 +13,36 @@ Models:
 - Detection Evidence
 """
 
-from mongoengine import (
-    Document, StringField, IntField, FloatField, BooleanField,
-    DateTimeField, ListField, DictField, ReferenceField, EmbeddedDocument,
-    EmbeddedDocumentField, URLField, FileField, ObjectIdField
-)
+try:
+    from mongoengine import (
+        Document, StringField, IntField, FloatField, BooleanField,
+        DateTimeField, ListField, DictField, ReferenceField, EmbeddedDocument,
+        EmbeddedDocumentField, URLField, FileField, ObjectIdField
+    )
+    MONGOENGINE_AVAILABLE = True
+except Exception as _mongo_err:
+    MONGOENGINE_AVAILABLE = False
+    import logging
+    logging.getLogger('wildguard').warning('mongoengine import failed: %s', _mongo_err)
+
+    class _Field:
+        def __init__(self, *args, **kwargs):
+            pass
+
+    Document = object
+    EmbeddedDocument = object
+    StringField = _Field
+    IntField = _Field
+    FloatField = _Field
+    BooleanField = _Field
+    DateTimeField = _Field
+    ListField = _Field
+    DictField = _Field
+    ReferenceField = _Field
+    EmbeddedDocumentField = _Field
+    URLField = _Field
+    FileField = _Field
+    ObjectIdField = _Field
 from datetime import datetime
 import uuid
 

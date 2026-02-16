@@ -1,48 +1,64 @@
 """
 Django Settings Configuration
-=============================
-MongoDB and REST framework configuration for WildGuard backend.
+MongoDB (Local) and REST framework configuration for WildGuard backend.
 """
 
 import os
 from pathlib import Path
-from datetime import timedelta
 
 # Build paths
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Load environment variables from .env file
+# Load environment variables (only for non-Mongo settings)
 from dotenv import load_dotenv
 load_dotenv(BASE_DIR / '.env')
 
+# -------------------------
 # Security
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'wildguard-insecure-key-change-in-production')
-DEBUG = os.environ.get('DEBUG', 'True') == 'True'
-ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+# -------------------------
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    'wildguard-insecure-key-change-in-production'
+)
 
-# Installed apps
+DEBUG = os.environ.get('DEBUG', 'True') == 'True'
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+
+# Mongo configuration values exposed to the app
+MONGO_HOST = os.environ.get('MONGO_HOST', 'mongodb://127.0.0.1:27017')
+MONGO_DB = os.environ.get('MONGO_DB', 'Wildguard')
+
+# -------------------------
+# Installed Apps
+# -------------------------
 INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.auth',
     'rest_framework',
     'corsheaders',
-    'detection.apps.DetectionConfig',  # Use AppConfig for auto-detection generator
+    'detection',
     'admin_module',
     'user_module',
     'accounts'
 ]
 
+# -------------------------
 # URL Configuration
+# -------------------------
 ROOT_URLCONF = 'config.urls'
 
+# -------------------------
 # Middleware
+# -------------------------
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.middleware.common.CommonMiddleware',
 ]
 
+# -------------------------
 # CORS Configuration
+# -------------------------
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
@@ -50,44 +66,38 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 CORS_ALLOW_CREDENTIALS = True
-CORS_ALLOW_HEADERS = [
-    'accept',
-    'accept-encoding',
-    'authorization',
-    'content-type',
-    'dnt',
-    'origin',
-    'user-agent',
-    'x-csrftoken',
-    'x-requested-with',
-]
 
-# MongoDB Configuration - MUST be set via environment variable
-# NEVER hardcode credentials here!
-MONGO_HOST = os.environ.get('MONGODB_HOST')
-MONGO_DB = os.environ.get('MONGODB_DB', 'Wildguard')
+# -------------------------
+# MongoDB connection (optional)
+# Gracefully handle missing or incompatible mongoengine/pymongo packages
+# -------------------------
+try:
+    import mongoengine as me
+    _mongo_import_error = None
+except Exception as _e:
+    me = None
+    _mongo_import_error = _e
+    import logging
+    logging.getLogger('wildguard').warning("mongoengine import failed: %s", _e)
 
-if not MONGO_HOST:
-    raise ValueError(
-        "MONGODB_HOST environment variable is required. "
-        "Set it in .env file or export it before running the server."
-    )
+if me is not None:
+    try:
+        me.disconnect_all()
+        me.connect(
+            db=os.environ.get('MONGO_DB', 'Wildguard'),
+            host=os.environ.get('MONGO_HOST', 'mongodb://127.0.0.1:27017')
+        )
+        MONGO_AVAILABLE = True
+    except Exception as _e:
+        MONGO_AVAILABLE = False
+        import logging
+        logging.getLogger('wildguard').warning("mongoengine connection failed: %s", _e)
+else:
+    MONGO_AVAILABLE = False
 
-# MongoDB Connection
-import mongoengine as me  # type: ignore
-from pymongo import MongoClient
-import certifi
-
-# Use certifi for SSL certificates with Atlas
-me.disconnect_all()  # Clear any existing connections
-me.connect(
-    db=MONGO_DB,
-    host=MONGO_HOST,
-    alias='default',
-    tlsCAFile=certifi.where()
-)
-
+# -------------------------
 # REST Framework
+# -------------------------
 REST_FRAMEWORK = {
     'DEFAULT_RENDERER_CLASSES': [
         'rest_framework.renderers.JSONRenderer',
@@ -100,16 +110,22 @@ REST_FRAMEWORK = {
     ],
 }
 
+# -------------------------
 # JWT Configuration
+# -------------------------
 JWT_SECRET_KEY = os.environ.get('JWT_SECRET_KEY', 'wildguard-jwt-secret')
 JWT_ALGORITHM = 'HS256'
 JWT_EXPIRY_HOURS = 24
 
+# -------------------------
 # Media files
+# -------------------------
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
+# -------------------------
 # Logging
+# -------------------------
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
@@ -134,10 +150,12 @@ LOGGING = {
     },
 }
 
-# Create logs directory
+# Create required directories
 os.makedirs(os.path.join(BASE_DIR, 'logs'), exist_ok=True)
 os.makedirs(MEDIA_ROOT, exist_ok=True)
 
-# Auto Detection Generator Configuration
-# Set to False to disable automatic detection generation
-AUTO_GENERATE_DETECTIONS = os.environ.get('AUTO_GENERATE_DETECTIONS', 'True') == 'True'
+# -------------------------
+# Auto Detection Generator
+# -------------------------
+AUTO_GENERATE_DETECTIONS = False
+

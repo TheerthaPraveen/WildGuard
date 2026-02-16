@@ -14,14 +14,16 @@ from detection.models import Detection, User, ActivityLog, CameraTrap
 from accounts.auth import require_auth, require_role
 
 # Fix for mongoengine threading issue - ensure thread-local context is properly initialized
-from mongoengine.context_managers import thread_locals as _me_thread_locals
-
-def _ensure_thread_context():
-    """Ensure thread-local context is properly initialized for mongoengine."""
-    if not hasattr(_me_thread_locals, 'no_dereferencing_class'):
-        _me_thread_locals.no_dereferencing_class = set()
-
-print("=== DETECTION VIEWS MODULE LOADED ===")
+try:
+    from mongoengine.context_managers import thread_locals as _me_thread_locals
+    def _ensure_thread_context():
+        """Ensure thread-local context is properly initialized for mongoengine."""
+        if not hasattr(_me_thread_locals, 'no_dereferencing_class'):
+            _me_thread_locals.no_dereferencing_class = set()
+except Exception:
+    # Fallback no-op when mongoengine not available or import fails
+    def _ensure_thread_context():
+        return
 
 
 @require_auth
